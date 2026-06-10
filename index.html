@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mau Makan?</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins', sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#667eea,#764ba2);
+}
+
+.card{
+    background:white;
+    padding:40px;
+    border-radius:25px;
+    text-align:center;
+    width:90%;
+    max-width:500px;
+    box-shadow:0 15px 35px rgba(0,0,0,0.2);
+}
+
+h1{
+    color:#333;
+    margin-bottom:30px;
+}
+
+.buttons{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    margin-top:20px;
+}
+
+button{
+    border:none;
+    padding:15px 35px;
+    border-radius:15px;
+    font-size:18px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+#yes{
+    background:#22c55e;
+    color:white;
+}
+
+#no{
+    background:#ef4444;
+    color:white;
+}
+
+#emoji{
+    font-size:80px;
+    margin-bottom:15px;
+}
+
+.success{
+    animation:pop 0.6s ease;
+}
+
+@keyframes pop{
+    0%{transform:scale(0);}
+    100%{transform:scale(1);}
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+    <div id="emoji">🍔</div>
+    <h1 id="question">Apakah kamu mau makan?</h1>
+
+    <div class="buttons">
+        <button id="yes">Ya 😋</button>
+        <button id="no">Tidak 😶</button>
+    </div>
+</div>
+
+<script>
+const yesBtn = document.getElementById("yes");
+const noBtn = document.getElementById("no");
+const question = document.getElementById("question");
+
+const texts = [
+    "Yakin tidak mau? 🥺",
+    "Ayolah, makan dulu 😭",
+    "Nanti lapar loh 😔",
+    "Beneran nggak mau? 😢",
+    "Klik Ya aja deh 😭🍔",
+    "Aku menyerah... klik Ya 😭"
+];
+
+let count = 0;
+let yesScale = 1;
+
+noBtn.addEventListener("click", () => {
+
+    if(count < texts.length){
+        question.textContent = texts[count];
+    }
+
+    yesScale += 0.3;
+
+    yesBtn.style.transform = `scale(${yesScale})`;
+
+    noBtn.style.transform = `scale(${1 - (count * 0.15)})`;
+
+    count++;
+
+    if(count >= texts.length){
+        noBtn.style.display = "none";
+    }
+});
+
+yesBtn.addEventListener("click", () => {
+    document.querySelector(".card").innerHTML = `
+        <div class="success">
+            <div style="font-size:120px;">🎉🍕🍔🍟</div>
+            <h1>Yeayyy!</h1>
+            <p style="font-size:22px;color:#555;">
+                Ayo kita makan sekarang! 😋
+            </p>
+        </div>
+    `;
+});
+</script>
+
+</body>
+</html>
